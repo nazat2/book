@@ -1,0 +1,55 @@
+/* Gerak ringan: hanya transform, jadi tetap mulus di HP */
+.bfly { display: block; aspect-ratio: 1 / .881; pointer-events: none; }
+.bfly i { position: absolute; inset: 0; background: var(--kupuHidup) center / 100% 100% no-repeat; animation: flapL .9s ease-in-out infinite; }
+.bfly i:first-child { clip-path: inset(0 50% 0 0); }
+.bfly i:last-child { clip-path: inset(0 0 0 50%); animation-name: flapR; }
+@keyframes flapL { 0%, 100% { transform: perspective(300px) rotateY(0); } 50% { transform: perspective(300px) rotateY(62deg); } }
+@keyframes flapR { 0%, 100% { transform: perspective(300px) rotateY(0); } 50% { transform: perspective(300px) rotateY(-62deg); } }
+
+/* kupu-kupu yang terbang di layar */
+.flyers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.flyers .wrap { position: absolute; width: clamp(34px, 6vmin, 66px); animation: wander 16s ease-in-out infinite alternate; }
+.flyers .bfly { position: relative; }
+.flyers .wrap:nth-child(1) { left: 6%; top: 16%; }
+.flyers .wrap:nth-child(2) { right: 7%; top: 68%; animation-duration: 21s; animation-delay: -7s; }
+.flyers .wrap:nth-child(3) { right: 12%; top: 13%; width: clamp(26px, 4.5vmin, 48px); animation-duration: 18s; animation-delay: -3s; }
+@keyframes wander {
+  0% { translate: 0 0; rotate: -14deg; }
+  33% { translate: 7vw -6vh; rotate: 16deg; }
+  66% { translate: -2vw -2vh; rotate: -8deg; }
+  100% { translate: 5vw 7vh; rotate: 12deg; }
+}
+
+/* bunga bergoyang pelan */
+.corners img { animation: breeze 7s ease-in-out infinite alternate; }
+.corners .c-br { animation-delay: -2s; }
+.corners .c-tl { animation-delay: -4s; }
+.corners .c-tr { animation-delay: -5.5s; }
+@keyframes breeze { from { rotate: -2.2deg; scale: 1; } to { rotate: 2.2deg; scale: 1.035; } }
+/* stiker di halaman buku */
+.st { position: absolute; z-index: 2; pointer-events: none; }
+.st > span { position: absolute; inset: 0; filter: drop-shadow(.5cqw .9cqw .7cqw #2f23183d); }
+.st img { position: absolute; inset: 0; width: 100%; height: 100%; animation-delay: var(--jeda); }
+.st > span { animation-delay: var(--jeda); }
+.terbang > span { animation-name: terbang; animation-duration: 4.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.terbang .sayap { animation: sayap 1.1s ease-in-out infinite; }
+.kepak > span { animation: terbang 3.8s ease-in-out var(--jeda) infinite; }
+.kepak img { animation: flapL .8s ease-in-out var(--jeda) infinite; }
+.kepak .kiri { clip-path: inset(0 50% 0 0); }
+.kepak .kanan { clip-path: inset(0 0 0 50%); animation-name: flapR; }
+.goyang > span { transform-origin: 50% 90%; animation: goyang 3.4s ease-in-out var(--jeda) infinite alternate; }
+.ayun > span { transform-origin: 50% 8%; animation: goyang 2.8s ease-in-out var(--jeda) infinite alternate; }
+.napas > span { transform-origin: 50% 100%; animation: napas 3.2s ease-in-out var(--jeda) infinite; }
+.renang > span { animation: renang 4.5s ease-in-out var(--jeda) infinite alternate; }
+.putar > span { animation: putar 40s linear infinite; }
+@keyframes terbang { 50% { translate: 1cqw -2.6cqw; rotate: 2.5deg; } }
+@keyframes sayap { 50% { transform: scaleX(.8) skewY(-3deg); } }
+@keyframes goyang { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes napas { 50% { scale: 1.015 1.045; } }
+@keyframes renang { from { translate: -3cqw 0; rotate: -6deg; } to { translate: 3cqw -1.4cqw; rotate: 6deg; } }
+@keyframes putar { to { rotate: 1turn; } }
+
+/* diam selama layar pembuka masih tampil */
+#app[inert] * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .bfly, .bfly i, .flyers .wrap, .corners img, .st > span, .st img { animation: none !important; } }
+@media print { .st > span, .st img { animation: none !important; } }

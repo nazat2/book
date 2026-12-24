@@ -1,0 +1,124 @@
+#stage { position: absolute; inset: 72px 14px calc(148px + env(safe-area-inset-bottom)); display: grid; place-items: center; perspective: 1800px; touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (min-width: 900px) { #stage { inset: 74px 60px 150px; } }
+@media (max-height: 520px) { #stage { inset: 60px 68px 24px; } }
+#tilt { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .7, .3, 1); }
+
+/* Halaman: semua ukuran pakai cqw supaya sama di buku, zoom, dan PDF */
+.page { position: relative; container-type: inline-size; overflow: hidden; border-radius: 2.2% / 1.7%; background: #f8f0e4 center / 100% 100% var(--halamanKrem); }
+.page.sage { background-image: var(--halamanHijau); }
+.page.zaitun { background-color: #a9b27c; background-image: var(--halamanZaitun); }
+.page.rose { background-image: var(--halamanPink); }
+.page.cover { background-image: var(--sampul); }
+.title { position: absolute; left: 0; right: 0; text-align: center; font: 600 11cqw/1 var(--hand); color: #2f3f28; }
+.tag { position: absolute; font: 600 6cqw var(--hand); background: #eef0c9; padding: .5cqw 5cqw; box-shadow: 0 .6cqw 1.4cqw #0002; }
+.cover-title { position: absolute; left: 15%; right: 8%; top: 8%; text-align: center; font: 600 13cqw/1 var(--hand); color: var(--plum); text-shadow: 0 .5cqw 0 #fff8; }
+.cover-names { position: absolute; left: 20%; right: 14%; bottom: 7%; text-align: center; font-size: 5.5cqw; font-style: italic; color: var(--plum); background: #fff6f2d9; border-radius: 99px; padding: 1.5cqw; }
+.letter { position: absolute; inset: 6%; background: #fffaf3ed; padding: 7cqw; overflow: hidden; font-size: 4.3cqw; line-height: 1.55; box-shadow: 0 1cqw 3cqw #6e2f4826; }
+.letter h2 { font-weight: 400; font-size: 7cqw; text-align: center; margin-bottom: 4cqw; }
+.letter p { margin-bottom: 3cqw; white-space: pre-line; }
+.page:not(.full) .letter { mask-image: linear-gradient(#000 82%, transparent); }
+.full .letter { overflow-y: auto; overscroll-behavior: contain; }
+.pieces { position: absolute; inset: 6%; background: #fffaf3ed; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 5cqw; text-align: center; }
+.pieces h2 { font-weight: 400; font-size: 8cqw; }
+.pieces .row { width: 100%; background: #f1ead7; border-radius: 99px; padding: 3.5cqw 5cqw; font-size: 5cqw; }
+.pieces img { width: 80%; border-radius: 3cqw; }
+.pieces button { background: var(--moss); color: #fff; border-radius: 99px; padding: 3cqw 8cqw; font-size: 5cqw; }
+.full .letter { padding: 6cqw; font-size: 3.9cqw; line-height: 1.5; }
+.full .letter p { margin-bottom: 2.4cqw; }
+
+/* Sentuhan scrapbook */
+.tape { position: absolute; z-index: 2; width: 24%; height: 4.4cqw; background: repeating-linear-gradient(45deg, #f6e7c8b8 0 1.4cqw, #efd9adb8 1.4cqw 2.8cqw); box-shadow: 0 .4cqw 1cqw #0002; pointer-events: none; }
+.cover-title { color: #f3dc9d; text-shadow: 0 .5cqw 1cqw #0007; top: 9%; }
+.cover-names { left: 34%; right: 9%; background: none; color: #f6dfc0; border-top: .3cqw solid #f3dc9d88; border-bottom: .3cqw solid #f3dc9d88; border-radius: 0; }
+.page .title { z-index: 3; color: #fff8e6; text-shadow: 0 .5cqw 1cqw #1f2a1acc; }
+
+.page { color: var(--ink); }
+
+/* Lagu */
+.pieces .vinyl { flex: none; width: 62%; margin: 0; }
+.pieces .vinyl img { width: 44%; border-radius: 50%; border-width: 1cqw; }
+
+/* Sampul keras, tumpukan kertas, punggung buku */
+#app:not([inert]) #stage { animation: drop 1.4s cubic-bezier(.2, .9, .25, 1) backwards; }
+@keyframes drop { from { opacity: 0; transform: translateY(-9%) scale(.82); } }
+
+/* Halaman dari asetmu */
+.page.art { background: #8fa386; }
+.cover-title { color: var(--plum); text-shadow: 0 .5cqw 0 #fff8; top: 8%; }
+.cover-names { left: 20%; right: 14%; color: var(--plum); background: #fff6f2e6; border: 0; border-radius: 99px; }
+
+/* Sampul */
+.page.cover.front { background-image: var(--sampul); }
+.front .cover-title { top: 6%; left: 12%; right: 8%; font-size: 14cqw; color: #ffe6b0; text-shadow: 0 .5cqw .3cqw #3a0a18, 0 0 4cqw #ffd58a66; }
+.cover .cover-names { left: 27%; right: 19%; bottom: 6.5%; background: #3a0d1dcc; color: #ffe6b0; border: .4cqw solid #e8c480; }
+.back-cover .cover-names { left: 24%; right: 28%; }
+
+/* Buku bisa dipegang */
+#stage { cursor: grab; }
+#stage.grabbing { cursor: grabbing; }
+#stage.grabbing #tilt { transition: none; }
+.front .cover-title { font-size: 12.4cqw; left: 11%; right: 15%; }
+/* buku muncul pelan setelah pembuka */
+#app:not([inert]) #stage { animation: drop 1.8s cubic-bezier(.2, .8, .25, 1) .3s backwards; }
+/* surat muat utuh di halaman */
+.page .letter { inset: 4.5%; padding: 5cqw 5.5cqw; font-size: 3.7cqw; line-height: 1.42; }
+.page .letter h2 { font-size: 6.4cqw; margin-bottom: 2.6cqw; }
+.page .letter p { margin-bottom: 1.8cqw; }
+.page:not(.full) .letter { mask-image: none; }
+
+/* bingkai foto: foto di dalamnya tinggal ditimpa */
+.page.sage { background-color: #8a9f80; }
+.page.cover.front { background: #84304b center / 100% 100% var(--sampul); }
+.page.cover.back-cover { background-image: var(--sampul); }
+.snap { position: absolute; }
+.snap img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.snap::before { content: ""; position: absolute; z-index: 0; }
+.snap.polaroid::before { inset: -2cqw -2cqw -5cqw; background: #fbf6ea; box-shadow: .8cqw 1.4cqw 2.4cqw #2f231855; }
+.snap.bintang::before { inset: -3.6cqw; border: .4cqw solid #a9743f; border-radius: .8cqw; box-shadow: .8cqw 1.4cqw 2.4cqw #2f231855;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z' fill='%23b07a45'/%3E%3C/svg%3E") 0 0 / 3.6cqw 3.6cqw #fbf0d6; }
+.snap.renda::before { inset: -4.4cqw; background: radial-gradient(circle, #fff9 0 22%, #0000 26%) 0 0 / 3.6cqw 3.6cqw, #d98ba0;
+  -webkit-mask: radial-gradient(farthest-side, #000 97%, #0000) 0 0 / 4cqw 4cqw round, linear-gradient(#000 0 0) 50% / calc(100% - 4cqw) calc(100% - 4cqw) no-repeat;
+  mask: radial-gradient(farthest-side, #000 97%, #0000) 0 0 / 4cqw 4cqw round, linear-gradient(#000 0 0) 50% / calc(100% - 4cqw) calc(100% - 4cqw) no-repeat; }
+.snap.emas img, .snap.oval img { border-radius: 50%; }
+.snap.emas::before, .snap.oval::before { border-radius: 50%; inset: -3.4cqw; background: linear-gradient(135deg, #fbe7ae, #b98a3e 45%, #f3d58e 70%, #93672a); box-shadow: .8cqw 1.4cqw 2.6cqw #2f231866; }
+.snap.emas::after, .snap.oval::after { content: ""; position: absolute; z-index: 1; inset: -2.2cqw; border: 1.2cqw dotted #fff3d2; border-radius: 50%; }
+
+/* bingkai gambar: foto di bawah, bingkai di atas */
+.bk { position: absolute; z-index: 1; }
+.bk .lubang { position: absolute; overflow: hidden; }
+.bk .lubang.bulat { border-radius: 50%; }
+.bk .lubang img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.bk .kayu { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(.8cqw 1.4cqw 1.6cqw #2f231866); }
+.page.zaitun .title { color: #33442a; text-shadow: 0 0 1cqw #fffdf0, 0 0 2.4cqw #fffdf0; }
+#stage { z-index: 2; } /* kupu-kupu layar terbang di belakang buku */
+
+/* Buku: tanpa garis atau alas di luar halaman, sampul dan isi tampil sama rapi */
+#book { position: relative; width: calc(var(--pw) * 2); height: var(--ph); transition: translate .9s cubic-bezier(.45, 0, .2, 1); }
+#stage:not(.spread) #book { width: var(--pw); }
+#book[data-where="front"] { translate: -25% 0; }
+#book[data-where="back"] { translate: 25% 0; }
+/* bayangan hanya di halaman yang sedang diam, jadi tidak ada bidang kosong saat dibuka */
+.sheet.--simple { box-shadow: 0 18px 34px -10px #4a322266, 0 3px 10px #4a32222b; border-radius: 8px; }
+.spread .sheet.--simple.--left { border-radius: 8px 0 0 8px; }
+.spread .sheet.--simple.--right { border-radius: 0 8px 8px 0; }
+.stf__parent { position: relative; touch-action: none; }
+.stf__wrapper { position: relative; width: 100%; height: 100%; }
+.stf__block { position: absolute; inset: 0; perspective: 2400px; }
+.stf__item { display: none; position: absolute; transform-style: preserve-3d; cursor: zoom-in; }
+.stf__outerShadow, .stf__innerShadow, .stf__hardShadow, .stf__hardInnerShadow { position: absolute; left: 0; top: 0; }
+.sheet .page { width: 100%; height: 100%; border-radius: 8px; }
+.spread .sheet.--left .page { border-radius: 8px 0 0 8px; }
+.spread .sheet.--right .page { border-radius: 0 8px 8px 0; }
+/* lipatan tengah */
+.spread .sheet.--left .page::after, .spread .sheet.--right .page::after { content: ""; position: absolute; z-index: 4; top: 0; bottom: 0; width: 9%; pointer-events: none; }
+.spread .sheet.--left .page::after { right: 0; background: linear-gradient(90deg, transparent, #3a1f1412 55%, #3a1f1455); }
+.spread .sheet.--right .page::after { left: 0; background: linear-gradient(270deg, transparent, #3a1f1412 55%, #3a1f1455); }
+.spread #book[data-where="front"] .sheet .page.cover.front, .spread #book[data-where="back"] .sheet .page.cover.back-cover { border-radius: 8px; }
+.spread #book[data-where="front"] .page.cover.front::after, .spread #book[data-where="back"] .page.cover.back-cover::after { display: none; }
+/* HP: punggung lembaran yang terlipat tampak seperti kertas, bukan isi halaman dobel */
+.sheet.balik .page::before { content: ""; position: absolute; z-index: 9; inset: 0; background: #f7eedcee; animation: none; }
+
+/* satu latar melebar dibagi dua: halaman kiri + kanan menyambung di lipatan */
+.page.sage.kiri, .page.sage.kanan, .page.zaitun.kiri, .page.zaitun.kanan, .page.rose.kiri, .page.rose.kanan { background-size: 200% 100%; }
+.page.sage.kiri, .page.zaitun.kiri, .page.rose.kiri { background-position: left center; }
+.page.sage.kanan, .page.zaitun.kanan, .page.rose.kanan { background-position: right center; }

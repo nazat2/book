@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2418">
+  <meta name="robots" content="noindex">
+  <title>My Favorite</title>
+  <link rel="icon" href="assets/images/pita/pita-satin-sedang.webp">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <noscript>Please enable JavaScript to open this book.</noscript>
+
+  <section id="intro" aria-label="Opening">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <p class="intro-title" id="introTitle"></p>
+    <div class="chandelier" id="chandelier">
+      <img id="chandelierImg" alt="" draggable="false">
+    </div>
+    <button id="lightBtn" class="intro-btn">Light the candles</button>
+  </section>
+
+  <main id="app" inert>
+    <div class="corners" aria-hidden="true"><img class="c-tl" data-img="pojok" alt=""><img class="c-tr" data-img="pojok" alt=""><img class="c-bl" data-img="pojok" alt=""><img class="c-br" data-img="pojok" alt=""></div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="flyers" aria-hidden="true"><span class="wrap"><span class="bfly"><i></i><i></i></span></span><span class="wrap"><span class="bfly"><i></i><i></i></span></span><span class="wrap"><span class="bfly"><i></i><i></i></span></span></div>
+
+    <header class="topbar">
+      <div class="brand"><h1 id="brandTitle"></h1></div>
+      <button class="round glass" id="musicBtn" aria-label="Play music" aria-pressed="false">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <div id="stage">
+      <div id="tilt"><div id="book"></div></div>
+    </div>
+
+    <footer class="dock">
+      <nav class="pager" aria-label="Pages">
+        <button class="round glass" id="prevBtn" aria-label="Previous page">‹</button>
+        <div class="progress"><div id="dots" aria-hidden="true"></div><span id="pageLabel" aria-live="polite">Cover</span></div>
+        <button class="round glass" id="nextBtn" aria-label="Next page">›</button>
+      </nav>
+      <div class="actions">
+        <button class="pill glass" id="viewBtn" aria-label="Switch between 3D and flat view">3D</button>
+        <button class="pill primary" id="moreBtn">Favorite</button>
+        <button class="pill glass" id="helpBtn">Menu</button>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="zoom" class="modal modal-zoom" aria-label="Enlarged page">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div id="zoomBody"></div>
+  </dialog>
+
+  <dialog id="drawer" class="modal modal-drawer" aria-labelledby="drawerTitle">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="drawer-scroll">
+      <h2 id="drawerTitle">Little pieces of us</h2>
+      <p class="since" id="since"></p>
+      <div class="vinyl" id="vinyl" aria-hidden="true"><img id="vinylImg" alt=""></div>
+      <div id="players"></div>
+      <div id="videoBox"></div>
+    </div>
+  </dialog>
+
+  <dialog id="help" class="modal modal-small" aria-labelledby="helpTitle">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="help-body">
+      <h2 id="helpTitle">Menu</h2>
+      <ul>
+        <li>Drag a page sideways to turn it. Drag up, down, or outside the book to rotate it (double tap outside to reset). The ‹ › buttons and arrow keys work too.</li>
+        <li>Tap a page to see it bigger.</li>
+        <li>Open “Favorite” to play the song.</li>
+        <li>“Save PDF” opens the print window. Choose “Save as PDF”.</li>
+      </ul>
+      <div class="menu-buttons"><button class="chip" id="printBtn">Save PDF</button><button class="chip" id="replayBtn">Replay opening</button></div>
+    </div>
+  </dialog>
+
+  <div id="printArea" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aset.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/vendor/page-flip.browser.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
