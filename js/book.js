@@ -1,4 +1,4 @@
-/* Buku: dua halaman di layar lebar, satu halaman di HP tegak.
+/* Buku: selalu terbuka dua halaman, juga di HP (sampul tertutup diperbesar).
    Lembaran melengkung memakai StPageFlip (js/vendor, lisensi MIT). */
 const Book = (() => {
   const el = document.getElementById("book");
@@ -9,6 +9,7 @@ const Book = (() => {
   const next = document.getElementById("nextBtn");
   const RATIO = 3 / 4;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const sentuh = matchMedia("(pointer: coarse)").matches; // HP/tablet: dibuat lebih ringan
   const last = Pages.count - 1;
   let pf = null, host = null, spread = true, pw = 0, ph = 0, page = 0, g = null;
 
@@ -51,14 +52,11 @@ const Book = (() => {
     size();
     pf = new St.PageFlip(host, {
       width: pw, height: ph, size: "fixed", autoSize: false, showCover: true, usePortrait: true,
-      useMouseEvents: false, showPageCorners: true, maxShadowOpacity: 0.3, flippingTime: 1300
+      useMouseEvents: false, showPageCorners: true, maxShadowOpacity: sentuh ? 0.2 : 0.3, flippingTime: sentuh ? 900 : 1300
     });
     const items = sheets();
     host.append(...items);
     pf.loadFromHTML(items);
-    // salinan yang dibuat pustaka (mode satu halaman) = punggung lembaran
-    new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => n.classList.contains("sheet") && n.classList.add("balik"))))
-      .observe(pf.getUI().getDistElement(), { childList: true });
     size();
     // sampul ikut melengkung seperti kertas, tidak kaku seperti papan
     pf.getPage(0).setDensity("soft");
@@ -76,12 +74,16 @@ const Book = (() => {
   function layout() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    spread = w / h > 1.05;
+    spread = true;
     pw = Math.floor(Math.min(w / (spread ? 2 : 1), h * RATIO, 520));
     ph = Math.floor(pw / RATIO);
     el.style.setProperty("--pw", `${pw}px`);
     el.style.setProperty("--ph", `${ph}px`);
     stage.classList.toggle("spread", spread);
+    // HP tegak: sampul tertutup diperbesar supaya tidak terlihat mungil
+    const tegak = w / h <= 1.05;
+    stage.classList.toggle("tegak", tegak);
+    el.style.setProperty("--besar", tegak ? Math.min(1.7, w * 0.92 / pw, h / ph).toFixed(3) : 1);
     g = null;
     el.style.transition = "none";
     if (!pf) create();

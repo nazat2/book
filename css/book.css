@@ -115,10 +115,23 @@
 .spread .sheet.--right .page::after { left: 0; background: linear-gradient(270deg, transparent, #3a1f1412 55%, #3a1f1455); }
 .spread #book[data-where="front"] .sheet .page.cover.front, .spread #book[data-where="back"] .sheet .page.cover.back-cover { border-radius: 8px; }
 .spread #book[data-where="front"] .page.cover.front::after, .spread #book[data-where="back"] .page.cover.back-cover::after { display: none; }
-/* HP: punggung lembaran yang terlipat tampak seperti kertas, bukan isi halaman dobel */
-.sheet.balik .page::before { content: ""; position: absolute; z-index: 9; inset: 0; background: #f7eedcee; animation: none; }
+
 
 /* satu latar melebar dibagi dua: halaman kiri + kanan menyambung di lipatan */
 .page.sage.kiri, .page.sage.kanan, .page.zaitun.kiri, .page.zaitun.kanan, .page.rose.kiri, .page.rose.kanan { background-size: 200% 100%; }
 .page.sage.kiri, .page.zaitun.kiri, .page.rose.kiri { background-position: left center; }
 .page.sage.kanan, .page.zaitun.kanan, .page.rose.kanan { background-position: right center; }
+
+/* HP tegak: buku tetap dua halaman; saat tertutup, sampulnya diperbesar */
+#stage.tegak { left: 6px; right: 6px; }
+#book { transition: translate .9s cubic-bezier(.45, 0, .2, 1), scale .9s cubic-bezier(.45, 0, .2, 1); }
+.tegak #book[data-where="front"] { scale: var(--besar); translate: calc(var(--besar) * -25%) 0; }
+.tegak #book[data-where="back"] { scale: var(--besar); translate: calc(var(--besar) * 25%) 0; }
+
+/* HP/tablet: bayangan per stiker dan gerakan terus-menerus dimatikan supaya balik halaman ringan */
+@media (pointer: coarse) {
+  #book .st > span, #book .bk .kayu { filter: none; }
+  #book .st > span, #book .st img { animation: none; }
+  .flyers, .petals { display: none; }
+  .corners img { animation: none; }
+}
