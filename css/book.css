@@ -128,10 +128,9 @@
 .tegak #book[data-where="front"] { scale: var(--besar); translate: calc(var(--besar) * -25%) 0; }
 .tegak #book[data-where="back"] { scale: var(--besar); translate: calc(var(--besar) * 25%) 0; }
 
-/* HP/tablet: bayangan per stiker dan gerakan terus-menerus dimatikan supaya balik halaman ringan */
+/* HP/tablet: bayangan per stiker dimatikan (paling berat digambar ulang) */
 @media (pointer: coarse) {
   #book .st > span, #book .bk .kayu { filter: none; }
-  #book .st > span, #book .st img { animation: none; }
-  .flyers, .petals { display: none; }
-  .corners img { animation: none; }
 }
+
+
