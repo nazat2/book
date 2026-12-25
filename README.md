@@ -15,6 +15,7 @@ Ekstrak zip, lalu buka `index.html` di Chrome, Safari, atau Edge. Tidak perlu in
       photos/          foto orang, satu file per bingkai
       images/
         bingkai/       bingkai foto
+        kupu/          sayap dan badan kupu-kupu (dikepakkan lewat css/motion.css)
         tulisan/       stiker tulisan (Today Dump, Dreamy, dll)
         daun/          ranting dan sulur
         emas/          sudut dan pembatas emas

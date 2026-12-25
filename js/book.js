@@ -61,7 +61,7 @@ const Book = (() => {
     // sampul ikut melengkung seperti kertas, tidak kaku seperti papan
     pf.getPage(0).setDensity("soft");
     pf.getPage(last).setDensity("soft");
-    pf.on("flip", (e) => { page = e.data; place(page); updateNav(page); });
+    pf.on("flip", (e) => { page = e.data; place(page); updateNav(page); document.dispatchEvent(new CustomEvent("halaman", { detail: page })); });
     pf.on("changeState", (e) => { if (e.data === "read") { place(page); updateNav(page); } });
   }
 

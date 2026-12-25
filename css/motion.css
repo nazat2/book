@@ -1,8 +1,12 @@
 /* Gerak ringan: hanya transform, jadi tetap mulus di HP */
-.bfly { display: block; aspect-ratio: 1 / .881; pointer-events: none; }
-.bfly i { position: absolute; inset: 0; background: var(--kupuHidup) center / 100% 100% no-repeat; animation: flapL .9s ease-in-out infinite; }
-.bfly i:first-child { clip-path: inset(0 50% 0 0); }
-.bfly i:last-child { clip-path: inset(0 0 0 50%); animation-name: flapR; }
+/* kupu-kupu: dua sayap cermin + badan terpisah, sayap dilipat ke arah badan */
+.bfly { display: block; position: relative; aspect-ratio: 450 / 276; pointer-events: none; }
+.bfly i { position: absolute; top: 0; left: 0; width: 50%; height: 100%; transform-origin: 100% 50%; background: url(../assets/images/kupu/sayap.webp) 0 0 / 100% 100% no-repeat; animation: kepakKiri 2.4s ease-in-out var(--jeda, 0s) infinite; }
+.bfly i:nth-child(2) { animation-name: kepakKanan; transform: scaleX(-1); }
+.bfly i:nth-child(3) { width: 100%; transform-origin: 50% 50%; background-image: url(../assets/images/kupu/badan.webp); animation: none; }
+/* tiga kepakan, lalu melayang sebentar */
+@keyframes kepakKiri { 0%, 18%, 36%, 54% { transform: perspective(300px) rotateY(0); } 9%, 27%, 45% { transform: perspective(300px) rotateY(72deg); } 77% { transform: perspective(300px) rotateY(20deg); } 100% { transform: perspective(300px) rotateY(0); } }
+@keyframes kepakKanan { 0%, 18%, 36%, 54% { transform: scaleX(-1) perspective(300px) rotateY(0); } 9%, 27%, 45% { transform: scaleX(-1) perspective(300px) rotateY(72deg); } 77% { transform: scaleX(-1) perspective(300px) rotateY(20deg); } 100% { transform: scaleX(-1) perspective(300px) rotateY(0); } }
 @keyframes flapL { 0%, 100% { transform: perspective(300px) rotateY(0); } 50% { transform: perspective(300px) rotateY(62deg); } }
 @keyframes flapR { 0%, 100% { transform: perspective(300px) rotateY(0); } 50% { transform: perspective(300px) rotateY(-62deg); } }
 
@@ -53,3 +57,11 @@
 #app[inert] * { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .bfly, .bfly i, .flyers .wrap, .corners img, .st > span, .st img { animation: none !important; } }
 @media print { .st > span, .st img { animation: none !important; } }
+
+/* efek buka halaman (js/efek.js) */
+.efek { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.efek > i { position: absolute; will-change: transform, opacity; }
+.efek > i > svg { display: block; width: 100%; fill: currentColor; stroke: #fff; stroke-width: 1.200; }
+.efek > i.gelembung { aspect-ratio: 1; border-radius: 50%; border: 2px solid currentColor; background: radial-gradient(circle at 32% 30%, #fff 0 9%, transparent 11%), radial-gradient(circle, #ffffff22 45%, #f4a9c099); }
+.efek .bfly i { animation-duration: 1.3s; }
+@media print { .efek { display: none; } }

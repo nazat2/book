@@ -19,7 +19,6 @@ const CONFIG = {
     balerina: "assets/images/pembuka/ballerina.png",
     sampul: "assets/images/latar/sampul.webp",
     pojok: "assets/images/emas/sudut-emas-kiri-bawah.webp", // hiasan di sudut layar
-    kupuHidup: "assets/images/stiker/hewan/kupu.webp" // kupu-kupu yang terbang di layar
   },
 
   // Posisi sumbu lilin pada gambar kandil, dalam persen [kiri, atas].

@@ -25,7 +25,8 @@ const Pages = (() => {
   const stiker = ([name, l, t, w, r = 0, delay = 0]) => {
     const [ratio, , wings = []] = STIKER[name];
     const gerak = name.startsWith("peri-") && !GERAK[name] ? "terbang" : GERAK[name] || "";
-    const isi = gerak === "kepak" ? pic(name, "kiri") + pic(name, "kanan")
+    const isi = name === "kupu" ? "<span class=\"bfly\"><i></i><i></i><i></i></span>"
+      : gerak === "kepak" ? pic(name, "kiri") + pic(name, "kanan")
       : wings.map(([x, y], i) => pic(`${name}-sayap${i + 1}`, "sayap", ` style="transform-origin:${x}% ${y}%"`)).join("") + pic(name, "badan");
     return `<span class="st ${gerak}" style="left:${l}%;top:${t}%;width:${w}%;aspect-ratio:1/${ratio};rotate:${r}deg;--jeda:-${delay * 1.3}s"><span>${isi}</span></span>`;
   };

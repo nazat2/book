@@ -311,7 +311,7 @@ const STIKER = {
   "stiker/bunga"
  ],
  "kupu": [
-  0.881,
+  0.613,
   "stiker/hewan"
  ],
  "lili": [
