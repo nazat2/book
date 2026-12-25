@@ -87,18 +87,5 @@
     if (e.key === "ArrowLeft") Book.go(-1);
   });
 
-  // Simpan PDF
-  const fillPrint = () => $("printArea").replaceChildren(...Array.from({ length: Pages.count }, (_, i) => {
-    const p = Pages.create(i);
-    p.classList.add("full");
-    return p;
-  }));
-  $("printBtn").addEventListener("click", async () => {
-    fillPrint();
-    await Promise.all([...$("printArea").querySelectorAll("img")].map((i) => i.decode().catch(() => {})));
-    window.print();
-  });
-  window.addEventListener("beforeprint", () => { if (!$("printArea").childElementCount) fillPrint(); });
-
   new ResizeObserver(() => Book.layout()).observe(stage);
 })();

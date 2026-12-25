@@ -70,15 +70,11 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media print {
-  @page { size: A5 portrait; margin: 0; }
-  html, body { height: auto; overflow: visible; background: #fff; }
-  body > *:not(#printArea) { display: none !important; }
-  #printArea { display: block; }
-  #printArea .page { width: 148mm; height: 197mm; margin: 0 auto; break-after: page; }
-  #printArea .page:last-child { break-after: auto; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
+@media print { body { display: none !important; } }
+
+/* foto tidak bisa ditekan lama, diseret, atau diblok */
+html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img { pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 /* Tema terang di atas kertas krem */
 #app { background-color: #efe4cf; color: var(--ink); }

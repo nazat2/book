@@ -33,7 +33,7 @@ Ekstrak zip, lalu buka `index.html` di Chrome, Safari, atau Edge. Tidak perlu in
 File berakhiran `-sayap` adalah sayap peri yang dipisah supaya bisa mengepak.
 
 ## Ganti foto
-1. Buka `panduan-foto.jpg`, cari nama file di bingkai yang mau diganti.
+1. Buka `panduan-foto.jpg` (dikirim terpisah, jangan ikut di-upload), cari nama file di bingkai yang mau diganti.
 2. Ganti nama foto barumu persis sama (contoh `hal-3-1.jpg`), lalu timpa di `assets/photos/`.
 3. Refresh. Foto otomatis mengisi bingkai, tidak gepeng, sisanya terpotong.
 
@@ -54,4 +54,3 @@ Siapa pun yang punya link bisa melihat isinya, termasuk foto.
 
 ## Catatan
 - Video YouTube hanya tampil tertanam setelah di-hosting.
-- "Simpan PDF": pilih "Simpan sebagai PDF" di dialog cetak.
